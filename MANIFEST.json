@@ -1,0 +1,14 @@
+{
+  "bundle": "uipath_agenthack_submission",
+  "prepared_date_utc": "2026-05-31",
+  "project": "Revenue Terms Case Agent",
+  "base_asset": "Revenue Terms case-routing demo",
+  "official_url": "https://uipath-agenthack.devpost.com/",
+  "deadline": "2026-06-29 23:45 EDT conservative cutoff; Devpost overview also displays 23:45 PDT",
+  "recommended_track": "UiPath Maestro Case",
+  "source_files": [
+    "https://github.com/lolomix/revenue-terms-case-agent-uipath",
+    "src/revenue_terms_case_agent/case_workflow.py",
+    "src/revenue_terms_case_agent/cli.py"
+  ]
+}

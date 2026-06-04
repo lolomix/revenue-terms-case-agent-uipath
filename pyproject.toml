@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revenue-terms-case-agent"
+version = "0.1.0"
+description = "UiPath Maestro Case companion demo for revenue terms review"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Revenue Terms Case Agent" }]
+dependencies = []
+
+[project.scripts]
+revenue-terms-case-agent = "revenue_terms_case_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

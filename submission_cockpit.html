@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UiPath AgentHack Submission Cockpit</title>
+    <style>
+      :root { --ink:#17211c; --muted:#5e6a62; --line:#d9e2dc; --paper:#f6f8f3; --panel:#fff; --green:#18543f; --red:#954034; --mint:#e8f2ed; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.45; }
+      header { position:sticky; top:0; z-index:4; padding:18px 22px; border-bottom:1px solid var(--line); background:rgba(246,248,243,.96); backdrop-filter:blur(12px); }
+      h1 { margin:0 0 4px; font-size:1.45rem; letter-spacing:0; }
+      h2 { margin:0 0 10px; font-size:1.05rem; letter-spacing:0; }
+      main { padding:18px 22px 44px; display:grid; grid-template-columns:minmax(0,1fr) minmax(380px,.82fr); gap:14px; }
+      section { border:1px solid var(--line); border-radius:8px; background:var(--panel); padding:16px; }
+      .wide { grid-column:1 / -1; }
+      .summary,.muted { color:var(--muted); font-size:.92rem; }
+      .links,.checks,.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .button,button { min-height:34px; display:inline-flex; align-items:center; justify-content:center; padding:0 10px; border:1px solid var(--green); border-radius:6px; background:var(--green); color:#fff; font-weight:800; text-decoration:none; cursor:pointer; }
+      .button.secondary,button.secondary { background:transparent; color:var(--green); }
+      label { display:block; margin:10px 0 6px; font-weight:850; }
+      input,select,textarea { width:100%; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--ink); padding:9px; font:inherit; }
+      textarea { min-height:260px; resize:vertical; font:0.86rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .check { display:flex; align-items:flex-start; gap:8px; margin:8px 0; color:#2d3a33; }
+      .check input { width:auto; margin-top:4px; }
+      .status { margin-top:10px; padding:10px; border-radius:7px; background:var(--mint); color:var(--green); font-weight:850; }
+      .status.error { background:#f9e9e6; color:var(--red); }
+      pre { margin:10px 0 0; padding:12px; border:1px solid var(--line); border-radius:7px; background:#f1f5ef; white-space:pre-wrap; overflow-wrap:anywhere; font:0.86rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      @media (max-width:900px) { header { position:static; } main { grid-template-columns:1fr; padding:14px; } header { padding:14px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>UiPath AgentHack Submission Cockpit</h1>
+      <div class="summary">Conservative deadline: June 29, 2026 @ 11:45 PM EDT · final submit only after real UiPath/video/deck proof.</div>
+      <div class="links">
+        <a class="button secondary" href="https://uipath-agenthack.devpost.com/" target="_blank" rel="noreferrer">Devpost</a>
+        <a class="button secondary" href="https://github.com/lolomix/revenue-terms-case-agent-uipath" target="_blank" rel="noreferrer">Repo</a>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>Profile Builder</h2>
+        <label>Team/builder <input id="team_name" /></label>
+        <label>Submitter name <input id="submitter_name" /></label>
+        <label>Submitter email <input id="submitter_email" /></label>
+        <label>Project URL <input id="project_url" placeholder="https://..." /></label>
+        <label>Demo video URL <input id="demo_video_url" placeholder="https://youtube.com/... or https://vimeo.com/..." /></label>
+        <label>Deck file or URL <input id="presentation_deck_file_or_url" value="uipath_agenthack_submission/DECK_OUTLINE.md" /></label>
+        <label>UiPath workspace/tenant <input id="uipath_workspace_or_tenant" /></label>
+        <label>API workflow name <input id="api_workflow_name" /></label>
+        <label>Hosted audit API URL <input id="hosted_audit_api_url" placeholder="https://..." /></label>
+        <div class="actions">
+          <button type="button" id="renderBtn">Render JSON</button>
+          <button class="secondary" type="button" id="copyBtn">Copy JSON</button>
+        </div>
+        <div id="status" class="status error">Missing real UiPath implementation proof.</div>
+      </section>
+      <section>
+        <h2>Required Proof Gates</h2>
+        <label class="check"><input id="labs_access_confirmed" type="checkbox" /> <span>UiPath Labs / Automation Cloud access confirmed.</span></label>
+        <label class="check"><input id="registration_confirmed" type="checkbox" /> <span>Devpost registration/join confirmed.</span></label>
+        <label class="check"><input id="case_stages_created" type="checkbox" /> <span>Maestro Case stages created.</span></label>
+        <label class="check"><input id="routing_rules_tested" type="checkbox" /> <span>Routing rules tested.</span></label>
+        <label class="check"><input id="human_tasks_created" type="checkbox" /> <span>Human tasks created.</span></label>
+        <label class="check"><input id="audit_api_mapping_tested" type="checkbox" /> <span>Audit API mapping tested.</span></label>
+        <label class="check"><input id="final_case_summary_tested" type="checkbox" /> <span>Final case summary tested.</span></label>
+        <label class="check"><input id="video_shows_maestro_case" type="checkbox" /> <span>Video shows Maestro Case.</span></label>
+        <label class="check"><input id="video_shows_audit_api_call" type="checkbox" /> <span>Video shows audit API call.</span></label>
+        <label class="check"><input id="video_shows_routing" type="checkbox" /> <span>Video shows routing.</span></label>
+        <label class="check"><input id="video_shows_human_tasks" type="checkbox" /> <span>Video shows human tasks.</span></label>
+        <label class="check"><input id="video_shows_final_summary" type="checkbox" /> <span>Video shows final summary.</span></label>
+        <label class="check"><input id="eligibility_confirmed" type="checkbox" /> <span>Eligibility confirmed.</span></label>
+        <label class="check"><input id="open_source_confirmed" type="checkbox" /> <span>Open-source repo/license confirmed.</span></label>
+      </section>
+      <section class="wide">
+        <h2>submission_profile.json</h2>
+        <textarea id="output" spellcheck="false"></textarea>
+        <pre>python3 uipath_agenthack_submission/verify_uipath_readiness.py
+python3 uipath_agenthack_submission/render_submission_packet.py</pre>
+      </section>
+    </main>
+    <script>
+      const textIds = ["team_name","submitter_name","submitter_email","project_url","demo_video_url","presentation_deck_file_or_url","uipath_workspace_or_tenant","api_workflow_name","hosted_audit_api_url"];
+      const checkIds = ["labs_access_confirmed","registration_confirmed","case_stages_created","routing_rules_tested","human_tasks_created","audit_api_mapping_tested","final_case_summary_tested","video_shows_maestro_case","video_shows_audit_api_call","video_shows_routing","video_shows_human_tasks","video_shows_final_summary","eligibility_confirmed","open_source_confirmed"];
+      function value(id) { return document.getElementById(id).value.trim(); }
+      function yes(id) { return document.getElementById(id).checked ? "yes" : "no"; }
+      function profile() {
+        return {
+          project_title: "Revenue Terms Case Agent",
+          team_name: value("team_name"),
+          submitter_name: value("submitter_name"),
+          submitter_email: value("submitter_email"),
+          challenge_track: "UiPath Maestro Case",
+          repository_url: "https://github.com/lolomix/revenue-terms-case-agent-uipath",
+          project_url: value("project_url"),
+          demo_video_url: value("demo_video_url"),
+          presentation_deck_file_or_url: value("presentation_deck_file_or_url"),
+          uipath_workspace_or_tenant: value("uipath_workspace_or_tenant"),
+          maestro_case_name: "Revenue Terms Review",
+          api_workflow_name: value("api_workflow_name"),
+          hosted_audit_api_url: value("hosted_audit_api_url"),
+          case_stages_created: yes("case_stages_created"),
+          routing_rules_tested: yes("routing_rules_tested"),
+          human_tasks_created: yes("human_tasks_created"),
+          audit_api_mapping_tested: yes("audit_api_mapping_tested"),
+          final_case_summary_tested: yes("final_case_summary_tested"),
+          labs_access_confirmed: yes("labs_access_confirmed"),
+          registration_confirmed: yes("registration_confirmed"),
+          eligibility_confirmed: yes("eligibility_confirmed"),
+          open_source_confirmed: yes("open_source_confirmed"),
+          video_shows_maestro_case: yes("video_shows_maestro_case"),
+          video_shows_audit_api_call: yes("video_shows_audit_api_call"),
+          video_shows_routing: yes("video_shows_routing"),
+          video_shows_human_tasks: yes("video_shows_human_tasks"),
+          video_shows_final_summary: yes("video_shows_final_summary"),
+          license: "MIT"
+        };
+      }
+      function validate(data) {
+        const errors = [];
+        ["team_name","submitter_name","submitter_email","project_url","demo_video_url","uipath_workspace_or_tenant","api_workflow_name","hosted_audit_api_url"].forEach((id) => {
+          if (!data[id]) errors.push(id);
+        });
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.submitter_email || "")) errors.push("submitter_email");
+        ["project_url","demo_video_url","hosted_audit_api_url"].forEach((id) => {
+          if (!/^https?:\/\//.test(data[id] || "")) errors.push(id);
+        });
+        checkIds.forEach((id) => { if (data[id] !== "yes") errors.push(id); });
+        return errors;
+      }
+      function render() {
+        const data = profile();
+        const errors = validate(data);
+        document.getElementById("output").value = JSON.stringify(data, null, 2);
+        const status = document.getElementById("status");
+        status.className = errors.length ? "status error" : "status";
+        status.textContent = errors.length ? `Not ready: ${errors.length} missing proof/value fields.` : "Ready for renderer validation.";
+        localStorage.setItem("uipath-submission-cockpit", JSON.stringify(data));
+      }
+      function restore() {
+        const saved = JSON.parse(localStorage.getItem("uipath-submission-cockpit") || "{}");
+        textIds.forEach((id) => { if (saved[id]) document.getElementById(id).value = saved[id]; });
+        checkIds.forEach((id) => { document.getElementById(id).checked = saved[id] === "yes"; });
+        render();
+      }
+      document.getElementById("renderBtn").addEventListener("click", render);
+      document.getElementById("copyBtn").addEventListener("click", () => navigator.clipboard.writeText(document.getElementById("output").value));
+      textIds.forEach((id) => document.getElementById(id).addEventListener("input", render));
+      checkIds.forEach((id) => document.getElementById(id).addEventListener("change", render));
+      restore();
+    </script>
+  </body>
+</html>
