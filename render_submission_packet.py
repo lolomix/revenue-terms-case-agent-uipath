@@ -200,7 +200,7 @@ def build_packet(profile: dict[str, str]) -> str:
 
 
 def assert_no_unresolved_placeholders(text: str) -> None:
-    unresolved = sorted(set(re.findall(r"YOUR_[A-Z0-9_]+|\{\{[^}]+\}\}|https://YOUR_[^\s]+|/home/ubuntu/[^\s]+", text)))
+    unresolved = sorted(set(re.findall(r"YOUR_[A-Z0-9_]+|\{\{[^}]+\}\}|https://YOUR_[^\s]+|/home/[^\s]+", text)))
     if unresolved:
         raise ValueError(f"unresolved placeholders remain: {', '.join(unresolved)}")
 
